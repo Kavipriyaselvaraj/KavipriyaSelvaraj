@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAVIPRIYA S - Modern Portfolio</title>
+    <!-- Inter Font -->
+    <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --primary-bg: #0F172A;
+            --secondary-bg: #1E293B;
+            --text-color: #E2E8F0;
+            --accent-color: #6366F1;
+            --sub-text-color: #94A3B8;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--primary-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        .section-title {
+            color: var(--accent-color);
+            position: relative;
+            display: inline-block;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 70%;
+            height: 3px;
+            background-image: linear-gradient(to right, #6366F1, #EC4899);
+            border-radius: 9999px;
+        }
+        .gradient-text {
+            background-image: linear-gradient(to right, #8B5CF6, #EC4899);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .skill-icon {
+            transition: transform 0.3s ease, filter 0.3s ease;
+        }
+        .skill-icon:hover {
+            transform: scale(1.1);
+            filter: drop-shadow(0 0 8px var(--accent-color));
+        }
+        .card {
+            background-color: var(--secondary-bg);
+            border-radius: 1.5rem; /* More rounded corners */
+            border: 1px solid #334155;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        /* --- Scroll reveal animation --- */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            will-change: opacity, transform;
+        }
+
+        .scroll-reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Typing Effect Specific Styles --- */
+        .typing-effect::after {
+            content: '|'; /* The cursor */
+            display: inline-block;
+            animation: blink-caret 0.75s step-end infinite;
+        }
+        /* The blink animation for the cursor */
+        @keyframes blink-caret {
+            from, to { opacity: 0; }
+            50% { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <!-- Main Container -->
+    <div class="min-h-screen p-4 md:p-8 lg:p-12 space-y-24">
+        <!-- Hero Section -->
+        <header id="home" class="flex flex-col md:flex-row items-center justify-center text-center md:text-left py-16 md:py-24 space-y-8 md:space-y-0 md:space-x-12">
+            <div class="relative w-40 h-40 md:w-48 md:h-48 rounded-full overflow-hidden border-4 border-indigo-500 shadow-xl scroll-reveal">
+                <img src="https://media.licdn.com/dms/image/v2/D5603AQHx1Hzq2wo0gA/profile-displayphoto-crop_800_800/B56ZhfY37vHUAI-/0/1753947014734?e=1758758400&v=beta&t=w56hZh8kL_-hzNZ1EgQyP9Bwv8Vl8cSAiP7JuwJDc4Q"
+                     onerror="this.onerror=null;this.src='https://placehold.co/400x400/1F2937/94A3B8?text=Profile+Image'"
+                     alt="KAVIPRIYA S's profile picture" class="w-full h-full object-cover">
+            </div>
+            <div class="scroll-reveal">
+                <!-- The span element for the animated text -->
+                <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight gradient-text">
+                    <span id="animated-name" class="typing-effect"></span>
+                </h1>
+                <p class="mt-2 text-xl md:text-3xl font-medium text-gray-400">Aspiring Software Engineer | Full Stack Developer</p>
+                <p class="mt-4 text-sm md:text-lg max-w-xl text-gray-400">
+                    Crafting scalable solutions with a passion for web development and problem-solving.
+                </p>
+            </div>
+        </header>
+
+        <main class="space-y-24">
+            <!-- About Me Section -->
+            <section id="about" class="card p-8 md:p-12 lg:p-16 scroll-reveal">
+                <h2 class="text-3xl font-bold section-title mb-8">About Me</h2>
+                <p class="text-base md:text-lg text-gray-300">
+                    A dedicated and aspiring Software Engineer with a strong academic foundation in Computer Science. My hands-on experience in full-stack projects, from web development to blockchain systems, showcases my ability to apply technical knowledge to real-world challenges. I am skilled in languages like Java, Python, and JavaScript, with a deep understanding of databases and modern frameworks. I am passionate about developing scalable applications, optimizing performance, and contributing effectively to dynamic software development teams.
+                </p>
+            </section>
+            
+            <!-- Experience & Education Section -->
+            <section id="experience-education" class="card p-8 md:p-12 lg:p-16 scroll-reveal">
+                <div class="grid md:grid-cols-2 gap-12">
+                    <!-- Internships & Professional Experience -->
+                    <div>
+                        <h2 class="text-3xl font-bold section-title mb-8">Experience</h2>
+                        <div class="space-y-8">
+                            <!-- Neoera Infotech Internship -->
+                            <div class="bg-gray-800 p-6 rounded-xl shadow-lg border border-gray-700">
+                                <h3 class="text-xl font-semibold text-gray-200">Intern Developer</h3>
+                                <p class="text-indigo-400 mt-1">Neoera Infotech</p>
+                                <p class="text-sm text-gray-400 mt-1">Jun 2025 - Aug 2025</p>
+                                <ul class="list-disc list-inside text-gray-300 mt-4 space-y-2 text-sm">
+                                    <li>Gained hands-on experience in end-to-end web development, building and delivering complete websites.</li>
+                                    <li>Enhanced expertise in front-end & back-end development, UI/UX design, debugging, and optimization, while strengthening problem-solving and collaboration skills.</li>
+                                </ul>
+                            </div>
+                            <!-- Infosys Internship -->
+                            <div class="bg-gray-800 p-6 rounded-xl shadow-lg border border-gray-700">
+                                <h3 class="text-xl font-semibold text-gray-200">Internship on Bike Watch Violation Detection</h3>
+                                <p class="text-indigo-400 mt-1">Infosys</p>
+                                <p class="text-sm text-gray-400 mt-1">Jul 2024 - Present</p>
+                                <ul class="list-disc list-inside text-gray-300 mt-4 space-y-2 text-sm">
+                                    <li>Gained hands-on experience in developing a system to detect traffic violations and estimate penalties.</li>
+                                    <li>Enhanced problem-solving skills and applied advanced technologies to real-world scenarios.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Education -->
+                    <div>
+                        <h2 class="text-3xl font-bold section-title mb-8">Education</h2>
+                        <div class="space-y-8">
+                            <!-- Bachelor's Degree -->
+                            <div class="bg-gray-800 p-6 rounded-xl shadow-lg border border-gray-700">
+                                <h3 class="text-xl font-semibold text-gray-200">Bachelor of Engineering in Computer Science</h3>
+                                <p class="text-indigo-400 mt-1">Mahendra Engineering College</p>
+                                <p class="text-sm text-gray-400 mt-1">Aug 2021 - May 2025 | CGPA: 8.78</p>
+                            </div>
+                            <!-- Higher Secondary -->
+                            <div class="bg-gray-800 p-6 rounded-xl shadow-lg border border-gray-700">
+                                <h3 class="text-xl font-semibold text-gray-200">Higher Secondary Certificate</h3>
+                                <p class="text-indigo-400 mt-1">St. Mary's Girls Hr. Sec School</p>
+                                <p class="text-sm text-gray-400 mt-1">Jun 2020 - March 2021 | Percentage: 83%</p>
+                            </div>
+                            <!-- Secondary School -->
+                            <div class="bg-gray-800 p-6 rounded-xl shadow-lg border border-gray-700">
+                                <h3 class="text-xl font-semibold text-gray-200">Secondary School Leaving Certificate</h3>
+                                <p class="text-indigo-400 mt-1">St. Mary's Girls Hr. Sec School</p>
+                                <p class="text-sm text-gray-400 mt-1">Jun 2018 - March 2019 | Percentage: 79%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Skills Section -->
+            <section id="skills" class="card p-8 md:p-12 lg:p-16 scroll-reveal">
+                <h2 class="text-3xl font-bold section-title mb-10">Skills</h2>
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8">
+                    <!-- Programming Languages -->
+                    <div class="flex flex-col items-center space-y-2 text-center">
+                        <img src="https://www.vectorlogo.zone/logos/java/java-icon.svg" alt="Java logo" class="skill-icon h-12 w-12">
+                        <span class="text-sm font-medium text-gray-400">Java</span>
+                    </div>
+                    <div class="flex flex-col items-center space-y-2 text-center">
+                        <img src="https://www.vectorlogo.zone/logos/python/python-icon.svg" alt="Python logo" class="skill-icon h-12 w-12">
+                        <span class="text-sm font-medium text-gray-400">Python</span>
+                    </div>
+                    <div class="flex flex-col items-center space-y-2 text-center">
+                        <img src="https://www.vectorlogo.zone/logos/javascript/javascript-icon.svg" alt="JavaScript logo" class="skill-icon h-12 w-12">
+                        <span class="text-sm font-medium text-gray-400">JavaScript</span>
+                    </div>
+                    <div class="flex flex-col items-center space-y-2 text-center">
+                        <img src="https://www.vectorlogo.zone/logos/php/php-icon.svg" alt="PHP logo" class="skill-icon h-12 w-12">
+                        <span class="text-sm font-medium text-gray-400">PHP</span>
+                    </div>
+                    <!-- Web Development -->
+                    <div class="flex flex-col items-center space-y-2 text-center">
+                        <svg class="skill-icon h-12 w-12 text-gray-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                        </svg>
+                        <span class="text-sm font-medium text-gray-400">HTML/CSS</span>
+                    </div>
+                    <div class="flex flex-col items-center space-y-2 text-center">
+                        <img src="https://www.vectorlogo.zone/logos/reactjs/reactjs-icon.svg" alt="React logo" class="skill-icon h-12 w-12">
+                        <span class="text-sm font-medium text-gray-400">React</span>
+                    </div>
+                    <div class="flex flex-col items-center space-y-2 text-center">
+                        <img src="https://www.vectorlogo.zone/logos/nodejs/nodejs-icon.svg" alt="Node.js logo" class="skill-icon h-12 w-12">
+                        <span class="text-sm font-medium text-gray-400">Node.js</span>
+                    </div>
+                    <div class="flex flex-col items-center space-y-2 text-center">
+                        <img src="https://www.vectorlogo.zone/logos/flutterio/flutterio-icon.svg" alt="Flutter logo" class="skill-icon h-12 w-12">
+                        <span class="text-sm font-medium text-gray-400">Flutter</span>
+                    </div>
+                    <!-- Databases -->
+                    <div class="flex flex-col items-center space-y-2 text-center">
+                        <img src="https://www.vectorlogo.zone/logos/mysql/mysql-icon.svg" alt="MySQL logo" class="skill-icon h-12 w-12">
+                        <span class="text-sm font-medium text-gray-400">MySQL</span>
+                    </div>
+                    <div class="flex flex-col items-center space-y-2 text-center">
+                        <img src="https://www.vectorlogo.zone/logos/postgresql/postgresql-icon.svg" alt="PostgreSQL logo" class="skill-icon h-12 w-12">
+                        <span class="text-sm font-medium text-gray-400">PostgreSQL</span>
+                    </div>
+                    <div class="flex flex-col items-center space-y-2 text-center">
+                        <svg class="skill-icon h-12 w-12 text-blue-500" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 16H9v-2h2v2zm0-4H9v-2h2v2zm0-4H9V8h2v2zm0-4H9V4h2v2zm4 12h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V8h2v2zm0-4h-2V4h2v2z"/>
+                        </svg>
+                        <span class="text-sm font-medium text-gray-400">SQL Plus</span>
+                    </div>
+                    <!-- Frameworks & Tools -->
+                    <div class="flex flex-col items-center space-y-2 text-center">
+                        <img src="https://www.vectorlogo.zone/logos/springio/springio-icon.svg" alt="Spring Boot logo" class="skill-icon h-12 w-12">
+                        <span class="text-sm font-medium text-gray-400">Spring Boot</span>
+                    </div>
+                    <div class="flex flex-col items-center space-y-2 text-center">
+                        <!-- Corrected XAMPP SVG Icon -->
+                        <svg class="skill-icon h-12 w-12" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+                          <rect width="100" height="100" fill="transparent"/>
+                          <path fill="#f37623" d="M78.6,71.2L50,91.8L21.4,71.2L21.4,28.8L50,8.2L78.6,28.8L78.6,71.2z"/>
+                          <path fill="#ffffff" d="M50,73.1c-1.3,0-2.5-0.5-3.4-1.4l-7.3-7.3c-1.8-1.8-1.8-4.7,0-6.5l2.1-2.1c1.8-1.8,4.7-1.8,6.5,0l3,3c0.3,0.3,0.8,0.3,1.1,0l3.4-3.4c1.8-1.8,4.7-1.8,6.5,0l2.1,2.1c1.8,1.8,1.8,4.7,0,6.5l-7.3,7.3C52.5,72.6,51.3,73.1,50,73.1z"/>
+                          <path fill="#ffffff" d="M50.2,42.5c-0.2,0-0.4,0-0.5,0c-0.3,0-0.6-0.1-0.9-0.2c-0.3-0.1-0.6-0.3-0.8-0.5c-0.4-0.4-0.6-0.9-0.6-1.5c0-0.6,0.2-1.1,0.6-1.5c0.8-0.8,2.1-0.8,2.9,0c0.4,0.4,0.6,0.9,0.6,1.5c0,0.6-0.2,1.1-0.6,1.5C51.5,42.1,50.9,42.5,50.2,42.5z"/>
+                        </svg>
+                        <span class="text-sm font-medium text-gray-400">XAMPP</span>
+                    </div>
+                    <div class="flex flex-col items-center space-y-2 text-center">
+                        <!-- Corrected Looker Studio SVG Icon -->
+                        <svg class="skill-icon h-12 w-12" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+                            <path fill="#4285F4" d="M24 4C12.95 4 4 12.95 4 24s8.95 20 20 20 20-8.95 20-20S35.05 4 24 4zm8.625 24.375c-.381.168-.78.29-1.21.366-1.042.183-2.174-.112-3.13-.807-1.137-.827-1.898-1.921-2.404-3.176-.506-1.255-.783-2.613-.783-4.008 0-1.242.277-2.476.815-3.618.538-1.142 1.303-2.124 2.29-2.943 1.01-.84 2.155-1.425 3.39-1.791 1.236-.366 2.545-.458 3.82-.29 1.15.155 2.228.537 3.238 1.144 1.01.607 1.884 1.378 2.624 2.316.74.938 1.256 2.008 1.55 3.167.294 1.159.324 2.378.083 3.568-.241 1.19-.773 2.31-1.583 3.298-.81 1.0-1.838 1.83-3.045 2.475zm-1.845-8.525c.34-.34.622-.727.848-1.157.226-.43.376-.89.45-1.376.075-.486.046-.983-.086-1.468-.131-.485-.367-.946-.704-1.377-.337-.431-.76-.795-1.247-1.092-.487-.297-1.026-.499-1.597-.604-.572-.105-1.167-.101-1.758-.029-.592.073-1.17.264-1.714.568-.543.304-1.045.719-1.492 1.233-.447.514-.83 1.117-1.13 1.79-.3.673-.49 1.41-.572 2.179-.082.769-.071 1.554.032 2.324.102.77.306 1.514.606 2.222.3.708.704 1.35 1.192 1.916.49.566 1.066 1.054 1.722 1.458.656.404 1.411.696 2.247.873.836.177 1.74.195 2.618.053zm11.75-5.914c.22-.05.44-.08.66-.08.71 0 1.4.15 2.05.45.65.3 1.24.76 1.76 1.37.52.61.94 1.28 1.24 2.01.3.73.45 1.51.45 2.31 0 .78-.14 1.55-.42 2.26-.28.71-.66 1.35-1.14 1.91-.48.56-1.05 1.05-1.72 1.44-.67.39-1.42.66-2.22.81-.8.15-1.63.14-2.45-.04l-.06-.01c-.81-.18-1.61-.48-2.32-.9-.72-.42-1.37-.96-1.92-1.62-.55-.66-.99-1.4-1.32-2.21-.33-.81-.53-1.67-.59-2.54-.06-.87-.04-1.74.06-2.61.1-.87.32-1.7.66-2.45.34-.75.76-1.43 1.26-2.03.5-.6 1.12-1.14 1.83-1.61.71-.47 1.49-.83 2.34-1.09.85-.26 1.74-.32 2.62-.17z" clip-rule="evenodd"/>
+                        </svg>
+                        <span class="text-sm font-medium text-gray-400">Looker Studio</span>
+                    </div>
+                    <div class="flex flex-col items-center space-y-2 text-center">
+                        <svg class="skill-icon h-12 w-12 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2.25l-12 7.75 12 7.75 12-7.75-12-7.75zm-1 16.5l-10-6.25 10-6.25 10 6.25-10 6.25zm0 0.5l-10-6.25v-2l10 6.25v2zm2 0v-2l10-6.25v6.25l-10 6.25z"/>
+                        </svg>
+                        <span class="text-sm font-medium text-gray-400">Blockchain</span>
+                    </div>
+                    <div class="flex flex-col items-center space-y-2 text-center">
+                         <svg class="skill-icon h-12 w-12 text-gray-300" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zM9.75 17L9.25 12 14.5 7.5l2.25 4.5z" />
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zM9.75 17L9.25 12 14.5 7.5l2.25 4.5z" />
+                        </svg>
+                        <span class="text-sm font-medium text-gray-400">NanoNets API</span>
+                    </div>
+                    <!-- Cloud & Platforms -->
+                    <div class="flex flex-col items-center space-y-2 text-center">
+                        <img src="https://www.vectorlogo.zone/logos/amazon_aws/amazon_aws-icon.svg" alt="AWS logo" class="skill-icon h-12 w-12">
+                        <span class="text-sm font-medium text-gray-400">AWS S3</span>
+                    </div>
+                    <div class="flex flex-col items-center space-y-2 text-center">
+                        <img src="https://www.vectorlogo.zone/logos/salesforce/salesforce-icon.svg" alt="Salesforce logo" class="skill-icon h-12 w-12">
+                        <span class="text-sm font-medium text-gray-400">Salesforce</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Projects Section -->
+            <section id="projects" class="card p-8 md:p-12 lg:p-16 scroll-reveal">
+                <h2 class="text-3xl font-bold section-title mb-10">Projects</h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Project Card 1: Mobile Store Automation System -->
+                    <div class="project-card card rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300">
+                        <img src="https://content.jdmagicbox.com/v2/comp/zirakpur/d7/0172px172.x172.230926124707.y5d7/catalogue/leccy-and-genesis-store-home-automation-experience-centre-gazipur-zirakpur-home-automation-system-manufacturers-4gt814f7ig.jpg"
+                             onerror="this.onerror=null;this.src='https://placehold.co/600x400/334155/E2E8F0?text=Mobile+Store+Automation'"
+                             alt="Interior of a tech store or home automation center" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-2 text-gray-200">Mobile Store Automation System</h3>
+                            <p class="text-sm text-gray-400 mb-4">
+                                A web-based system to automate mobile store operations. Developed a system to streamline inventory management, sales tracking, and customer data handling using HTML, CSS, PHP, and MySQL.
+                            </p>
+                            <a href="#" class="inline-flex items-center text-indigo-400 hover:text-indigo-300 transition-colors duration-300">
+                                View on GitHub
+                                <svg xmlns="http://www.w3.org/2000/svg" class="ml-1 h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Project Card 2: FIR System Using Blockchain -->
+                    <div class="project-card card rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgT7gREQdrXDr5vnviQGk1xEQo9CU9D-2jJw&s"
+                             onerror="this.onerror=null;this.src='https://placehold.co/600x400/334155/E2E8F0?text=Blockchain+FIR+System'"
+                             alt="Abstract illustration of interconnected digital blocks representing blockchain" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-2 text-gray-200">FIR System Using Blockchain Technology</h3>
+                            <p class="text-sm text-gray-400 mb-4">
+                                A secure and transparent system for filing and managing FIRs using blockchain technology, ensuring data integrity, real-time tracking, and enhanced transparency.
+                            </p>
+                            <a href="#" class="inline-flex items-center text-indigo-400 hover:text-indigo-300 transition-colors duration-300">
+                                View on GitHub
+                                <svg xmlns="http://www.w3.org/2000/svg" class="ml-1 h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Project Card 3: Infosys Internship Work -->
+                    <div class="project-card card rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRq0Pa6FAWerrGmUVLwaPgTqeZP1L5mgm0GfA&s"
+                             onerror="this.onerror=null;this.src='https://placehold.co/600x400/334155/E2E8F0?text=Infosys+Internship+Project'"
+                             alt="Illustration of a traffic camera detecting a bike violation" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-2 text-gray-200">Bike Watch Violation Detection System</h3>
+                            <p class="text-sm text-gray-400 mb-4">
+                                An internship project with Infosys to develop a system for detecting traffic violations and estimating penalties, applying advanced technologies to real-world scenarios.
+                            </p>
+                            <a href="#" class="inline-flex items-center text-indigo-400 hover:text-indigo-300 transition-colors duration-300">
+                                View on GitHub
+                                <svg xmlns="http://www.w3.org/2000/svg" class="ml-1 h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Certifications & Achievements Section -->
+            <section id="certifications" class="card p-8 md:p-12 lg:p-16 scroll-reveal">
+                <h2 class="text-3xl font-bold section-title mb-10">Certifications & Achievements</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
+                    <!-- Infosys Springboard -->
+                    <div class="flex flex-col items-center text-center p-4 bg-gray-800 rounded-lg shadow-inner">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                          <path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.001 12.001 0 002 15.462a12.001 12.001 0 0010 8.538a12.001 12.001 0 0010-8.538A12.001 12.001 0 0021.618 6.984z" />
+                        </svg>
+                        <h4 class="mt-4 text-lg font-semibold text-gray-200">Infosys Springboard - AI Primer Certification</h4>
+                        <p class="text-sm text-gray-400 mt-1">July 2024</p>
+                    </div>
+                    <!-- Java Programming -->
+                    <div class="flex flex-col items-center text-center p-4 bg-gray-800 rounded-lg shadow-inner">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M14 10h4.764a2 2 0 011.857 2.153l-2.546 9.571A2 2 0 0115.535 25H6.465a2 2 0 01-1.87-2.278l-2.546-9.571A2 2 0 015.236 10H10m-2 0h-4a2 2 0 00-2 2v2a2 2 0 002 2h2m-2-6h4m0-4h4" />
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M16 10v4.773a2 2 0 01-1.95 2.215L13.5 17m3-7H14v4.773a2 2 0 01-1.95 2.215L13.5 17m-3-7H14v4.773a2 2 0 01-1.95 2.215L13.5 17" />
+                        </svg>
+                        <h4 class="mt-4 text-lg font-semibold text-gray-200">Java Programming Fundamentals</h4>
+                        <p class="text-sm text-gray-400 mt-1">Infosys, Feb 2025</p>
+                    </div>
+                    <!-- HR Competition -->
+                    <div class="flex flex-col items-center text-center p-4 bg-gray-800 rounded-lg shadow-inner">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.586a2 2 0 010 2.828L11.828 15H9v-2.828l8.586-8.586a2 2 0 012.828 0z" />
+                        </svg>
+                        <h4 class="mt-4 text-lg font-semibold text-gray-200">1st Position - HR Presentation Competition</h4>
+                        <p class="text-sm text-gray-400 mt-1">Feb 2025</p>
+                    </div>
+                    <!-- AI Tools & Applications -->
+                    <div class="flex flex-col items-center text-center p-4 bg-gray-800 rounded-lg shadow-inner">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                          <path d="M9.75 17L9.25 12 14.5 7.5l2.25 4.5z" />
+                          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zM9.75 17L9.25 12 14.5 7.5l2.25 4.5z" />
+                        </svg>
+                        <h4 class="mt-4 text-lg font-semibold text-gray-200">AI Tools & Applications Certification</h4>
+                        <p class="text-sm text-gray-400 mt-1">LinkedIn Learning, Aug 2025</p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Leadership & Volunteering -->
+            <section id="leadership" class="card p-8 md:p-12 lg:p-16 scroll-reveal">
+                <h2 class="text-3xl font-bold section-title mb-10">Leadership & Volunteering</h2>
+                <div class="grid md:grid-cols-2 gap-8 text-gray-300">
+                    <div>
+                        <h3 class="text-xl font-semibold mb-2 text-gray-200">Team Lead</h3>
+                        <p class="text-sm text-gray-400">Bike Watch Violation Detection Project</p>
+                        <p class="mt-2">
+                           Coordinated team efforts and ensured the timely delivery of a complex project.
+                        </p>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold mb-2 text-gray-200">Volunteer Treasurer</h3>
+                        <p class="text-sm text-gray-400">Local Community Events</p>
+                        <p class="mt-2">
+                           Managed funds and ensured transparent financial reporting for various community initiatives.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Section -->
+            <section id="contact" class="card p-8 md:p-12 lg:p-16 scroll-reveal">
+                <h2 class="text-3xl font-bold section-title mb-10">Get in Touch</h2>
+                <div class="grid md:grid-cols-2 gap-8 text-gray-300">
+                    <div>
+                        <p class="mb-4">
+                            Feel free to contact me for any professional inquiries or collaborations. I am always open to new opportunities!
+                        </p>
+                        <div class="space-y-4">
+                            <a href="tel:+919344540310" class="flex items-center space-x-3 hover:text-indigo-400 transition-colors duration-300">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.12l-2.583 1.57a4.992 4.992 0 006.364 6.364l1.57-2.583a1 1 0 011.12-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                                </svg>
+                                <span>+91 9344540310</span>
+                            </a>
+                            <a href="mailto:kavipriyaselvaraj16@gmail.com" class="flex items-center space-x-3 hover:text-indigo-400 transition-colors duration-300">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                </svg>
+                                <span>kavipriyaselvaraj16@gmail.com</span>
+                            </a>
+                            <a href="https://www.linkedin.com/in/kavipriyaselvaraj-7b6728267/" target="_blank" class="flex items-center space-x-3 hover:text-indigo-400 transition-colors duration-300">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-indigo-500" viewBox="0 0 24 24" fill="currentColor">
+                                  <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.359-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                                </svg>
+                                <span>/kavipriyaselvaraj</span>
+                            </a>
+                            <a href="https://github.com/Kavipriyaselvaraj" target="_blank" class="flex items-center space-x-3 hover:text-indigo-400 transition-colors duration-300">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                  <path fill-rule="evenodd" d="M12 0C5.373 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.6.11.82-.26.82-.577v-2.03c-3.332.724-4.043-1.61-4.043-1.61-.546-1.385-1.33-1.755-1.33-1.755-1.09-.745.083-.73.083-.73 1.2.085 1.832 1.23 1.832 1.23 1.07 1.82 2.809 1.295 3.493.99.108-.77.42-1.295.76-1.59-2.66-.3-5.464-1.332-5.464-5.93 0-1.309.465-2.378 1.23-3.21-.123-.3-.53-1.51.116-3.16 0 0 1-.32 3.3.99A11.455 11.455 0 0112 5.86c1.03.02 2.06.13 3.03.356 2.3-.96 3.29-.99 3.29-.99.645 1.65.238 2.86.115 3.16.766.83 1.23 1.9 1.23 3.21 0 4.61-2.808 5.626-5.474 5.92.43.37.82 1.102.82 2.22v3.29c0 .32.22.69.82.57C20.562 21.8 24 17.302 24 12c0-6.627-5.373-12-12-12z" clip-rule="evenodd" />
+                                </svg>
+                                <span>/Kavipriyaselvaraj</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Scroll reveal animation
+        const sectionsToReveal = document.querySelectorAll('.scroll-reveal');
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        sectionsToReveal.forEach(section => {
+            observer.observe(section);
+        });
+
+        // --- Typing Effect Logic ---
+        const textElement = document.getElementById('animated-name');
+        const originalText = "Hi, I'm KAVIPRIYA S|";
+        const typingSpeed = 100; // Speed in milliseconds
+        const backspacingSpeed = 50; // Speed in milliseconds
+        const pauseTime = 1500; // Pause time before backspacing
+
+        // Function to create a delay using a promise
+        const delay = ms => new Promise(res => setTimeout(res, ms));
+
+        // Function to type the text character by character
+        async function typeText(text) {
+            for (let i = 0; i < text.length; i++) {
+                textElement.textContent += text.charAt(i);
+                await delay(typingSpeed);
+            }
+        }
+
+        // Function to backspace (remove) the text character by character
+        async function backspaceText() {
+            while (textElement.textContent.length > 0) {
+                textElement.textContent = textElement.textContent.slice(0, -1);
+                await delay(backspacingSpeed);
+            }
+        }
+
+        // The main animation loop
+        async function animateName() {
+            while (true) {
+                // Type the name
+                await typeText(originalText);
+                await delay(pauseTime);
+                
+                // Backspace the name
+                await backspaceText();
+                await delay(500); // Short pause before re-typing
+            }
+        }
+        
+        // Start the animation when the page loads
+        window.onload = animateName;
+    </script>
+</body>
+</html>
